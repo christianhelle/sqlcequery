@@ -16,6 +16,7 @@ on:
 
 env:
   VERSION: 1.3.4.${{ github.run_number }}
+  MSIX_VERSION: 1.3.${{ github.run_number }}.0
 
 jobs:
   build:
@@ -45,7 +46,7 @@ jobs:
         if ($null -eq $identity) {
           throw "Could not find the package Identity element in $manifestPath"
         }
-        $identity.SetAttribute("Version", $env:VERSION)
+        $identity.SetAttribute("Version", $env:MSIX_VERSION)
         $manifest.Save((Resolve-Path $manifestPath).Path)
 
     - name: Cake Build
