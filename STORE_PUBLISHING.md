@@ -49,30 +49,11 @@ The repository already includes:
 
 ---
 
-## Step 3: Update the App Manifest with Store Identity
+## Step 3: Verify the App Manifest Store Identity
 
-After reserving your app name, you need to update the MSIX manifest with the identity values from Partner Center.
+The manifest is already populated with the Partner Center identity. In Partner Center, go to your app → **Product management** → **Product Identity** and verify that the package name, publisher, and publisher display name match the manifest.
 
-1. In Partner Center, go to your app → **Product management** → **Product Identity**
-2. Copy these values:
-   - **Package/Identity/Name** (e.g., `12345CompanyName.AppName`)
-   - **Package/Identity/Publisher** (e.g., `CN=XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX`)
-   - **Package/Properties/PublisherDisplayName** (e.g., `Christian Resma Helle`)
-
-3. Edit `Source/PackageProject/Package.appxmanifest` and replace the placeholder values:
-
-```xml
-<!-- Replace these placeholder values -->
-<Identity
-  Name="ChristianHelle.SQLCompactQueryAnalyzer"    <!-- Replace with Package/Identity/Name -->
-  Version="1.3.4.0"
-  Publisher="CN=PLACEHOLDER"                        <!-- Replace with Package/Identity/Publisher -->
-  ProcessorArchitecture="x64" />
-
-<Properties>
-  <PublisherDisplayName>Christian Resma Helle</PublisherDisplayName>  <!-- Verify this matches -->
-</Properties>
-```
+If you're publishing under a different Partner Center product, update `Identity/@Name`, `Identity/@Publisher`, and `Properties/PublisherDisplayName` in `Source/PackageProject/Package.appxmanifest` to the exact values shown there.
 
 > **Important**: The `Publisher` value must exactly match the publisher subject information from Partner Center. The MSIX package will not pass certification otherwise.
 

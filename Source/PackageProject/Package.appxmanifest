@@ -4,9 +4,8 @@
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities">
 
-  <!-- 
-    IMPORTANT: Replace Identity Name, Publisher, and PublisherDisplayName with 
-    values from Partner Center after reserving your app name.
+  <!--
+    Verify these identity values match the app's Partner Center product.
     See STORE_PUBLISHING.md for instructions.
   -->
   <Identity
@@ -18,7 +17,7 @@
   <Properties>
     <DisplayName>SQL Compact Query Analyzer</DisplayName>
     <PublisherDisplayName>Christian Helle</PublisherDisplayName>
-    <Logo>Images\StoreLogo.scale-200.png</Logo>
+    <Logo>Images\StoreLogo.png</Logo>
     <Description>Database management and query analyzer tool for SQL Server Compact Edition</Description>
   </Properties>
 
@@ -42,15 +41,15 @@
       <uap:VisualElements
         DisplayName="SQL Compact Query Analyzer"
         Description="Database management and query analyzer tool for SQL Server Compact Edition"
-        Square150x150Logo="Images\Square150x150Logo.scale-200.png"
-        Square44x44Logo="Images\Square44x44Logo.scale-200.png"
+        Square150x150Logo="Images\Square150x150Logo.png"
+        Square44x44Logo="Images\Square44x44Logo.png"
         BackgroundColor="transparent">
         <uap:DefaultTile
-          Wide310x150Logo="Images\Wide310x150Logo.scale-200.png"
-          Square310x310Logo="Images\LargeTile.scale-200.png"
-          Square71x71Logo="Images\SmallTile.scale-200.png">
+          Wide310x150Logo="Images\Wide310x150Logo.png"
+          Square310x310Logo="Images\LargeTile.png"
+          Square71x71Logo="Images\SmallTile.png">
         </uap:DefaultTile>
-        <uap:SplashScreen Image="Images\SplashScreen.scale-200.png" />
+        <uap:SplashScreen Image="Images\SplashScreen.png" />
       </uap:VisualElements>
 
       <Extensions>
@@ -60,7 +59,7 @@
               <uap:FileType>.sdf</uap:FileType>
             </uap:SupportedFileTypes>
             <uap:DisplayName>SQL Compact Database</uap:DisplayName>
-            <uap:Logo>Images\StoreLogo.scale-200.png</uap:Logo>
+            <uap:Logo>Images\StoreLogo.png</uap:Logo>
           </uap:FileTypeAssociation>
         </uap:Extension>
       </Extensions>
