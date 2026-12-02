@@ -39,6 +39,17 @@ jobs:
         $manifest = $manifest -Replace 'Version="1.3.4.0"', "Version=`"${{ env.VERSION }}`""
         Set-Content -Path Source\PackageProject\Package.appxmanifest -Value $manifest
 
+    - name: Set MSIX Architecture
+      run: |
+        $manifestPath = "Source\PackageProject\Package.appxmanifest"
+        $manifest = Get-Content -Path $manifestPath -Raw
+        $architecturePattern = 'ProcessorArchitecture="(?:x86|x64)"'
+        if ($manifest -notmatch $architecturePattern) {
+          throw "Could not find a supported ProcessorArchitecture value in $manifestPath"
+        }
+        $manifest = $manifest -Replace $architecturePattern, 'ProcessorArchitecture="${{ matrix.platform }}"'
+        Set-Content -Path $manifestPath -Value $manifest
+
     - name: Setup NuGet
       uses: nuget/setup-nuget@v2
 
