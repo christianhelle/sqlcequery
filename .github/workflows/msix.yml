@@ -18,7 +18,7 @@ jobs:
       matrix:
         platform: [x86, x64]
 
-    runs-on: windows-latest
+    runs-on: windows-2022
 
     steps:
     - uses: actions/checkout@v4
