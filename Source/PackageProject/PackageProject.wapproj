@@ -56,6 +56,15 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Images\*.png" />
+    <Content Include="..\Binaries\Release\$(Platform)\SqlCe35\**\*.*">
+      <Link>Editor\SqlCe35\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </Content>
+    <Content Include="..\Binaries\Release\$(Platform)\SqlCe40\**\*.*">
+      <Link>Editor\SqlCe40\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </Content>
+    <Content Include="..\Binaries\Release\x86\SqlCe31\**\*.*" Condition="'$(Platform)' == 'x86'">
+      <Link>Editor\SqlCe31\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </Content>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Editor\Editor.csproj" />

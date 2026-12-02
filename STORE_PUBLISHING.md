@@ -197,23 +197,25 @@ For CI/CD automation, consider:
 To test the MSIX package before submitting:
 
 1. Build the package (unsigned) via Visual Studio or CI
-2. Create a self-signed certificate for testing:
+2. Run PowerShell as Administrator and create a self-signed certificate for testing. The certificate subject must match the package `Publisher`:
    ```powershell
-   New-SelfSignedCertificate -Type Custom -Subject "CN=PLACEHOLDER" `
+   $certificate = New-SelfSignedCertificate -Type Custom -Subject "CN=E73406D7-0BB9-4EB0-A2AF-EAFFF9EB5BA0" `
      -KeyUsage DigitalSignature -FriendlyName "Test cert" `
      -CertStoreLocation "Cert:\CurrentUser\My" `
      -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}")
+
+   Export-Certificate -Cert $certificate -FilePath "$PWD\TestCert.cer" | Out-Null
+   Import-Certificate -FilePath "$PWD\TestCert.cer" `
+     -CertStoreLocation "Cert:\LocalMachine\TrustedPeople" | Out-Null
    ```
-3. Sign the package:
+3. In the same PowerShell session, sign the package:
    ```powershell
-   SignTool sign /fd SHA256 /a /f MyCert.pfx /p password YourPackage.msix
+   SignTool sign /fd SHA256 /sha1 $certificate.Thumbprint /s My YourPackage.msix
    ```
 4. Install and test:
    ```powershell
    Add-AppxPackage -Path YourPackage.msix
    ```
-
-> **Important**: For local testing, the certificate subject (`CN=...`) must match the `Publisher` value in the manifest.
 
 ---
 
