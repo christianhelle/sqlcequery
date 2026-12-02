@@ -1,3 +1,4 @@
+#tool nuget:?package=NuGet.CommandLine&version=6.12.1
 #addin nuget:?package=Cake.FileHelpers&version=6.1.3
 
 //////////////////////////////////////////////////////////////////////
