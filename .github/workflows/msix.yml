@@ -74,24 +74,21 @@ jobs:
     - name: Find MSIX Package
       id: find-msix
       run: |
-        $msix = Get-ChildItem -Path Source\PackageProject\bin\ -Filter *.msix -Recurse | Select-Object -First 1
-        if ($msix) {
-          Write-Output "msix_path=$($msix.FullName)" >> $env:GITHUB_OUTPUT
-          Write-Output "Found MSIX: $($msix.FullName)"
+        $package = Get-ChildItem -Path Source\PackageProject\AppPackages\ -File -Recurse |
+          Where-Object { $_.Extension -in @(".msix", ".appx") } |
+          Select-Object -First 1
+        if ($package) {
+          Write-Output "package_path=$($package.FullName)" >> $env:GITHUB_OUTPUT
+          Write-Output "Found package: $($package.FullName)"
         } else {
-          Write-Warning "No MSIX file found, looking for appx..."
-          $appx = Get-ChildItem -Path Source\PackageProject\bin\ -Filter *.appx -Recurse | Select-Object -First 1
-          if ($appx) {
-            Write-Output "msix_path=$($appx.FullName)" >> $env:GITHUB_OUTPUT
-            Write-Output "Found APPX: $($appx.FullName)"
-          } else {
-            Write-Error "No MSIX or APPX package found"
-            exit 1
-          }
+          Write-Error "No MSIX or APPX package found"
+          exit 1
         }
 
-    - name: Publish MSIX artifact
+    - name: Publish package artifact
       uses: actions/upload-artifact@v4
       with:
         name: MSIX-${{ matrix.platform }}
-        path: Source\PackageProject\bin\**\*.msix
+        path: |
+          Source\PackageProject\AppPackages\**\*.msix
+          Source\PackageProject\AppPackages\**\*.appx
