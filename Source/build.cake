@@ -49,20 +49,30 @@ Task("Restore-NuGet-Packages")
 Task("Build-Release")
     .IsDependentOn("Restore-NuGet-Packages")
     .Does(() => 
-{    
-    MSBuild(solutionName, settings => 
-        settings.SetConfiguration("Release")
-                .SetPlatformTarget("x64")
-                .WithProperty("DeployOnBuild", "true")
-                .WithTarget("Build")
-                .SetMaxCpuCount(0));
+{
+    var projects = new[]
+    {
+        "./SqlCeDatabase/SqlCeDatabase.csproj",
+        "./SqlCeDatabase31/SqlCeDatabase31.csproj",
+        "./SqlCeDatabase35/SqlCeDatabase35.csproj",
+        "./SqlCeDatabase40/SqlCeDatabase40.csproj",
+        "./Editor/Editor.csproj"
+    };
+    var solutionDirectory = MakeAbsolute(Directory("./")).FullPath + "\\";
 
-    MSBuild(solutionName, settings => 
-        settings.SetConfiguration("Release")
-                .SetPlatformTarget("x86")
-                .WithProperty("DeployOnBuild", "true")
-                .WithTarget("Build")
-                .SetMaxCpuCount(0));
+    foreach (var platform in new[] { "x64", "x86" })
+    {
+        foreach (var project in projects)
+        {
+            MSBuild(project, settings =>
+                settings.SetConfiguration("Release")
+                        .SetPlatformTarget(platform)
+                        .WithProperty("SolutionDir", solutionDirectory)
+                        .WithProperty("DeployOnBuild", "true")
+                        .WithTarget("Build")
+                        .SetMaxCpuCount(0));
+        }
+    }
 
     CopyFiles(
         GetFiles("../Dependencies/SQLCEv3.5-x64/**/*.dll"), 
