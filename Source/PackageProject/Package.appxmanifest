@@ -2,7 +2,6 @@
 <Package
   xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
-  xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities">
 
   <!-- 
@@ -11,14 +10,14 @@
     See STORE_PUBLISHING.md for instructions.
   -->
   <Identity
-    Name="ChristianHelle.SQLCompactQueryAnalyzer"
+    Name="38851ChristianHelle.SQLCompactQueryAnalyzer"
     Version="1.3.4.0"
-    Publisher="CN=PLACEHOLDER"
+    Publisher="CN=E73406D7-0BB9-4EB0-A2AF-EAFFF9EB5BA0"
     ProcessorArchitecture="x64" />
 
   <Properties>
     <DisplayName>SQL Compact Query Analyzer</DisplayName>
-    <PublisherDisplayName>Christian Resma Helle</PublisherDisplayName>
+    <PublisherDisplayName>Christian Helle</PublisherDisplayName>
     <Logo>Images\StoreLogo.scale-200.png</Logo>
     <Description>Database management and query analyzer tool for SQL Server Compact Edition</Description>
   </Properties>
@@ -38,8 +37,7 @@
   <Applications>
     <Application Id="SQLCEQueryAnalyzer"
       Executable="QueryAnalyzer.exe"
-      uap10:RuntimeBehavior="packagedClassicApp"
-      uap10:TrustLevel="mediumIL">
+      EntryPoint="Windows.FullTrustApplication">
 
       <uap:VisualElements
         DisplayName="SQL Compact Query Analyzer"
