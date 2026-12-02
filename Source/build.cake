@@ -144,12 +144,70 @@ Task("Setup-Client-Package")
     }
 });
 
+Task("MSIX-Client-Package")
+    .IsDependentOn("CleanUp-Release")
+    .Does(() =>
+{
+    var platforms = new[] { "x64", "x86" };
+    var manifestPath = "./PackageProject/Package.appxmanifest";
+    var originalManifest = System.IO.File.ReadAllBytes(manifestPath);
+    var manifest = System.Text.Encoding.UTF8.GetString(originalManifest);
+    var architecture = "ProcessorArchitecture=\"x64\"";
+
+    if (!manifest.Contains(architecture))
+    {
+        throw new Exception("Could not find the package architecture in " + manifestPath);
+    }
+
+    try
+    {
+        foreach (var platform in platforms)
+        {
+            CleanDirectory("./PackageProject/AppPackages");
+            var platformManifest = manifest.Replace(architecture, "ProcessorArchitecture=\"" + platform + "\"");
+            System.IO.File.WriteAllBytes(manifestPath, System.Text.Encoding.UTF8.GetBytes(platformManifest));
+
+            MSBuild("./PackageProject/PackageProject.wapproj", settings =>
+                settings.SetConfiguration("Release")
+                        .WithProperty("Platform", platform)
+                        .WithProperty("SolutionDir", MakeAbsolute(Directory("./")).FullPath + "\\")
+                        .WithProperty("TargetPlatformVersion", "10.0.26100.0")
+                        .WithProperty("TargetPlatformMinVersion", "10.0.17763.0")
+                        .WithProperty("UapAppxPackageBuildMode", "SideloadOnly")
+                        .WithProperty("AppxPackageSigningEnabled", "false")
+                        .WithProperty("AppxBundle", "Never")
+                        .WithProperty("GenerateAppxPackageOnBuild", "true")
+                        .SetMaxCpuCount(0));
+
+            FilePath msixPackage = null;
+            var packageCount = 0;
+            foreach (var package in GetFiles("./PackageProject/AppPackages/**/*.msix"))
+            {
+                msixPackage = package;
+                packageCount++;
+            }
+
+            if (packageCount != 1)
+            {
+                throw new Exception("Expected exactly one MSIX package for " + platform + ", found " + packageCount);
+            }
+
+            CopyFile(msixPackage, artifactFolder + desktopClient + "-MSIX-" + platform + ".msix");
+        }
+    }
+    finally
+    {
+        System.IO.File.WriteAllBytes(manifestPath, originalManifest);
+    }
+});
+
 //////////////////////////////////////////////////////////////////////
 // TASK TARGETS
 //////////////////////////////////////////////////////////////////////
 
 Task("Default")
     .IsDependentOn("Setup-Client-Package")
+    .IsDependentOn("MSIX-Client-Package")
     .IsDependentOn("Compress-Artifacts");
 
 //////////////////////////////////////////////////////////////////////
