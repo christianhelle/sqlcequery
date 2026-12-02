@@ -61,9 +61,11 @@ jobs:
 
     - name: Build MSIX Package
       run: |
+        $solutionDir = (Resolve-Path Source).Path + "\"
         msbuild Source\PackageProject\PackageProject.wapproj `
           /p:Configuration=Release `
           /p:Platform=${{ matrix.platform }} `
+          "/p:SolutionDir=$solutionDir" `
           /p:UapAppxPackageBuildMode=SideloadOnly `
           /p:AppxPackageSigningEnabled=false `
           /p:AppxBundle=Never `
