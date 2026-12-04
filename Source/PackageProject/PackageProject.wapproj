@@ -56,6 +56,12 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Images\*.png" />
+    <Content Include="..\packages\Microsoft.SqlServer.Compact.4.0.8854.1\NativeBinaries\amd64\**\*.*" Condition="'$(Platform)' == 'x64'">
+      <Link>Editor\amd64\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </Content>
+    <Content Include="..\packages\Microsoft.SqlServer.Compact.4.0.8854.1\NativeBinaries\x86\**\*.*" Condition="'$(Platform)' == 'x86'">
+      <Link>Editor\x86\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </Content>
     <Content Include="..\Binaries\Release\$(Platform)\SqlCe35\**\*.*">
       <Link>Editor\SqlCe35\%(RecursiveDir)%(Filename)%(Extension)</Link>
     </Content>

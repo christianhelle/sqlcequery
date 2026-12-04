@@ -18,7 +18,9 @@ $nativeFiles = @(
     'sqlceer40EN.dll',
     'sqlceme40.dll',
     'sqlceqp40.dll',
-    'sqlcese40.dll'
+    'sqlcese40.dll',
+    'Microsoft.VC90.CRT/Microsoft.VC90.CRT.manifest',
+    'Microsoft.VC90.CRT/msvcr90.dll'
 )
 
 $package = [System.IO.Compression.ZipFile]::OpenRead((Resolve-Path -LiteralPath $PackagePath).Path)
