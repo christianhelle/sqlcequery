@@ -209,7 +209,7 @@ For CI/CD automation, consider:
    Remove-Item -LiteralPath "Cert:\LocalMachine\TrustedPeople\$($certificate.Thumbprint)"
    ```
 
-Replace the example paths with the actual extracted filenames. Trusting a certificate permits packages signed by it to be installed; do not trust certificates from unverified sources. CI creates a new test certificate per build or matrix job, so another build or architecture may require its own certificate. Do not install these test certificates on customer machines; they are not production signing certificates. Local Visual Studio and Cake builds remain unsigned unless separately signed.
+Replace the example paths with the actual extracted filenames. Trusting a certificate permits packages signed by it to be installed; do not trust certificates from unverified sources. Cake and CI create temporary test certificates, so another build or architecture may require its own certificate. Do not install these test certificates on customer machines; they are not production signing certificates. Local Visual Studio builds remain unsigned unless separately signed.
 
 ---
 

@@ -63,15 +63,6 @@ jobs:
             -Platform $platform
         }
 
-    - name: Sign MSIX packages
-      run: |
-        .\Source\Sign-MsixPackages.ps1 `
-          -ManifestPath .\Source\PackageProject\Package.appxmanifest `
-          -PackagePath @(
-            ".\Source\Artifacts\SQLCEQueryAnalyzer-MSIX-x64.msix",
-            ".\Source\Artifacts\SQLCEQueryAnalyzer-MSIX-x86.msix"
-          )
-    
     - name: Build Chocolately Package
       run: choco pack Source\ChocolatelyPackages\sqlcequery.nuspec --version ${{ env.VERSION }}-alpha
 

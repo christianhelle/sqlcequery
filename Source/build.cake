@@ -192,7 +192,30 @@ Task("MSIX-Client-Package")
                 throw new Exception("Expected exactly one MSIX package for " + platform + ", found " + packageCount);
             }
 
-            CopyFile(msixPackage, artifactFolder + desktopClient + "-MSIX-" + platform + ".msix");
+            var artifact = artifactFolder + desktopClient + "-MSIX-" + platform + ".msix";
+            CopyFile(msixPackage, artifact);
+
+            var arguments = new ProcessArgumentBuilder()
+                .Append("-NoProfile")
+                .Append("-NonInteractive")
+                .Append("-File")
+                .AppendQuoted(MakeAbsolute(File("./Sign-MsixPackages.ps1")).FullPath)
+                .Append("-ManifestPath")
+                .AppendQuoted(MakeAbsolute(File(manifestPath)).FullPath)
+                .Append("-PackagePath")
+                .AppendQuoted(MakeAbsolute(File(artifact)).FullPath);
+            var exitCode = StartProcess("powershell.exe", new ProcessSettings
+            {
+                Arguments = arguments,
+                EnvironmentVariables = new Dictionary<string, string>
+                {
+                    { "PSModulePath", System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "WindowsPowerShell", "v1.0", "Modules") }
+                }
+            });
+            if (exitCode != 0)
+            {
+                throw new Exception("MSIX signing failed for " + platform + " with exit code " + exitCode);
+            }
         }
     }
     finally
