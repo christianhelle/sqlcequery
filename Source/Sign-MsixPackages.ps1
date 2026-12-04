@@ -9,6 +9,8 @@ param (
 
 $ErrorActionPreference = "Stop"
 
+Import-Module Microsoft.PowerShell.Security
+
 [xml]$manifest = Get-Content -LiteralPath $ManifestPath -Raw
 $publisher = $manifest.Package.Identity.Publisher
 if ([string]::IsNullOrWhiteSpace($publisher)) {
