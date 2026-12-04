@@ -10,7 +10,7 @@ on:
       - '.github/workflows/msix.yml'
 
 env:
-  VERSION: 1.3.${{ github.run_number }}.0
+  VERSION: 1.3.${{ github.run_number + 5 }}.0
 
 jobs:
   build:
@@ -27,11 +27,11 @@ jobs:
 
     - name: Update Version
       run: |
-        ((Get-Content -Path Source\Editor\Properties\AssemblyInfo.cs -Raw) -Replace "1.0.*", "${{ env.VERSION }}"")]") | Set-Content -Path Source\Editor\Properties\AssemblyInfo.cs
-        ((Get-Content -Path Source\SqlCeDatabase\Properties\AssemblyInfo.cs -Raw) -Replace "1.0.*", "${{ env.VERSION }}"")]") | Set-Content -Path Source\SqlCeDatabase\Properties\AssemblyInfo.cs
-        ((Get-Content -Path Source\SqlCeDatabase31\Properties\AssemblyInfo.cs -Raw) -Replace "1.0.*", "${{ env.VERSION }}"")]") | Set-Content -Path Source\SqlCeDatabase31\Properties\AssemblyInfo.cs
-        ((Get-Content -Path Source\SqlCeDatabase35\Properties\AssemblyInfo.cs -Raw) -Replace "1.0.*", "${{ env.VERSION }}"")]") | Set-Content -Path Source\SqlCeDatabase35\Properties\AssemblyInfo.cs
-        ((Get-Content -Path Source\SqlCeDatabase40\Properties\AssemblyInfo.cs -Raw) -Replace "1.0.*", "${{ env.VERSION }}"")]") | Set-Content -Path Source\SqlCeDatabase40\Properties\AssemblyInfo.cs
+        ((Get-Content -Path Source\Editor\Properties\AssemblyInfo.cs -Raw) -Replace 'AssemblyVersion\("[^"]+"\)', 'AssemblyVersion("${{ env.VERSION }}")') | Set-Content -Path Source\Editor\Properties\AssemblyInfo.cs
+        ((Get-Content -Path Source\SqlCeDatabase\Properties\AssemblyInfo.cs -Raw) -Replace 'AssemblyVersion\("[^"]+"\)', 'AssemblyVersion("${{ env.VERSION }}")') | Set-Content -Path Source\SqlCeDatabase\Properties\AssemblyInfo.cs
+        ((Get-Content -Path Source\SqlCeDatabase31\Properties\AssemblyInfo.cs -Raw) -Replace 'AssemblyVersion\("[^"]+"\)', 'AssemblyVersion("${{ env.VERSION }}")') | Set-Content -Path Source\SqlCeDatabase31\Properties\AssemblyInfo.cs
+        ((Get-Content -Path Source\SqlCeDatabase35\Properties\AssemblyInfo.cs -Raw) -Replace 'AssemblyVersion\("[^"]+"\)', 'AssemblyVersion("${{ env.VERSION }}")') | Set-Content -Path Source\SqlCeDatabase35\Properties\AssemblyInfo.cs
+        ((Get-Content -Path Source\SqlCeDatabase40\Properties\AssemblyInfo.cs -Raw) -Replace 'AssemblyVersion\("[^"]+"\)', 'AssemblyVersion("${{ env.VERSION }}")') | Set-Content -Path Source\SqlCeDatabase40\Properties\AssemblyInfo.cs
 
     - name: Update MSIX Version
       run: |
