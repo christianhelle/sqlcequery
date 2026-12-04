@@ -79,7 +79,7 @@ If you're publishing under a different Partner Center product, update `Identity/
 2. The workflow builds MSIX packages for both x86 and x64
 3. Download the MSIX artifacts from the workflow run
 
-> **Note**: The CI-built packages are unsigned. Partner Center will sign them automatically when you upload.
+> **Note**: CI-built packages are signed with temporary self-signed certificates for local testing. Each artifact includes its matching public `.cer` file. Store distribution uses Microsoft's signing process instead; follow Partner Center's package submission requirements.
 
 ---
 
@@ -194,28 +194,22 @@ For CI/CD automation, consider:
 
 ### Testing MSIX Locally
 
-To test the MSIX package before submitting:
+1. Download and extract the artifact for your architecture from a trusted CI run. It contains a signed `.msix` (or `.appx`) and its matching `.cer`.
+2. Verify the artifact's provenance before trusting its certificate. In an administrator PowerShell session, import the matching public certificate into **Local Machine\Trusted People**:
+   ```powershell
+   $certificate = Import-Certificate -FilePath ".\YourPackage.msix.cer" `
+     -CertStoreLocation "Cert:\LocalMachine\TrustedPeople"
+   ```
+3. Install and test the package:
+   ```powershell
+   Add-AppxPackage -Path ".\YourPackage.msix"
+   ```
+4. After testing, remove the certificate from the same store:
+   ```powershell
+   Remove-Item -LiteralPath "Cert:\LocalMachine\TrustedPeople\$($certificate.Thumbprint)"
+   ```
 
-1. Build the package (unsigned) via Visual Studio or CI
-2. Run PowerShell as Administrator and create a self-signed certificate for testing. The certificate subject must match the package `Publisher`:
-   ```powershell
-   $certificate = New-SelfSignedCertificate -Type Custom -Subject "CN=E73406D7-0BB9-4EB0-A2AF-EAFFF9EB5BA0" `
-     -KeyUsage DigitalSignature -FriendlyName "Test cert" `
-     -CertStoreLocation "Cert:\CurrentUser\My" `
-     -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}")
-
-   Export-Certificate -Cert $certificate -FilePath "$PWD\TestCert.cer" | Out-Null
-   Import-Certificate -FilePath "$PWD\TestCert.cer" `
-     -CertStoreLocation "Cert:\LocalMachine\TrustedPeople" | Out-Null
-   ```
-3. In the same PowerShell session, sign the package:
-   ```powershell
-   SignTool sign /fd SHA256 /sha1 $certificate.Thumbprint /s My YourPackage.msix
-   ```
-4. Install and test:
-   ```powershell
-   Add-AppxPackage -Path YourPackage.msix
-   ```
+Replace the example paths with the actual extracted filenames. Trusting a certificate permits packages signed by it to be installed; do not trust certificates from unverified sources. CI creates a new test certificate per build or matrix job, so another build or architecture may require its own certificate. Do not install these test certificates on customer machines; they are not production signing certificates. Local Visual Studio and Cake builds remain unsigned unless separately signed.
 
 ---
 

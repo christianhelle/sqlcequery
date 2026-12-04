@@ -7,6 +7,8 @@ A SQL Server Compact Edition Database Query Analyzer
 
 #### Download latest release [here](https://github.com/christianhelle/sqlcequery/releases/latest)
 
+For local installation of CI-built MSIX packages, see the [MSIX testing instructions](Docs/STORE_PUBLISHING.md#testing-msix-locally).
+
 
 *Features:*
 
