@@ -11,6 +11,7 @@ on:
       - '!Source/Tests/**/*.ps1'
       - '!Source/**/*.csproj'
       - '!Source/**/*.cs'
+      - '!Source/**/*.iss'
       - '!Source/PackageProject/**/*'
       - '!Source/ChocolateyPackages/**/*'
     branches:
@@ -52,6 +53,14 @@ jobs:
     - name: Cake Build
       run: ./build.ps1 --verbosity Diagnostic
       working-directory: Source
+
+    - name: Verify installer versions
+      run: |
+        foreach ($platform in @("x64", "x86")) {
+          .\Source\Tests\Test-InstallerVersion.ps1 `
+            -ApplicationPath ".\Source\Binaries\Release\$platform\QueryAnalyzer.exe" `
+            -InstallerPath ".\Source\Artifacts\SQLCEQueryAnalyzer-Setup-$platform.exe"
+        }
 
     - name: Verify MSIX native runtimes
       run: |
