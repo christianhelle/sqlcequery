@@ -2,7 +2,7 @@
 ; SEE THE DOCUMENTATION FOR DETAILS ON CREATING INNO SETUP SCRIPT FILES!
 
 #define MyAppName "SQL Compact Query Analyzer"
-#define MyAppVersion "1.0.0"
+#define MyAppVersion GetFileVersion("Binaries\Release\x64\QueryAnalyzer.exe")
 #define MyAppPublisher "Christian Resma Helle"
 #define MyAppURL "http://bit.ly/sqlcequery"   
 #define MyAppExeName "QueryAnalyzer.exe"
