@@ -7,6 +7,7 @@ on:
       - '**/*'
       - '!.github/workflows/build.yml'
       - '!Source/build.cake'
+      - '!Source/Sign-MsixPackages.ps1'
       - '!Source/**/*.csproj'
       - '!Source/**/*.cs'
       - '!Source/PackageProject/**/*'
@@ -52,6 +53,15 @@ jobs:
     - name: Cake Build
       run: ./build.ps1 --verbosity Diagnostic
       working-directory: Source
+
+    - name: Sign MSIX packages
+      run: |
+        .\Source\Sign-MsixPackages.ps1 `
+          -ManifestPath .\Source\PackageProject\Package.appxmanifest `
+          -PackagePath @(
+            ".\Source\Artifacts\SQLCEQueryAnalyzer-MSIX-x64.msix",
+            ".\Source\Artifacts\SQLCEQueryAnalyzer-MSIX-x86.msix"
+          )
     
     - name: Build Chocolately Package
       run: choco pack Source\ChocolatelyPackages\sqlcequery.nuspec --version ${{ env.VERSION }}-alpha
@@ -84,13 +94,19 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: MSIX (x64)
-        path: Source/Artifacts/SQLCEQueryAnalyzer-MSIX-x64.msix
+        path: |
+          Source/Artifacts/SQLCEQueryAnalyzer-MSIX-x64.msix
+          Source/Artifacts/SQLCEQueryAnalyzer-MSIX-x64.msix.cer
+        if-no-files-found: error
 
     - name: Publish MSIX artifact (x86)
       uses: actions/upload-artifact@v4
       with:
         name: MSIX (x86)
-        path: Source/Artifacts/SQLCEQueryAnalyzer-MSIX-x86.msix
+        path: |
+          Source/Artifacts/SQLCEQueryAnalyzer-MSIX-x86.msix
+          Source/Artifacts/SQLCEQueryAnalyzer-MSIX-x86.msix.cer
+        if-no-files-found: error
     
     - name: Publish artifacts
       uses: actions/upload-artifact@v4
