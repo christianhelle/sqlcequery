@@ -117,6 +117,14 @@ jobs:
         Write-Output "package_path=$($packages[0].FullName)" >> $env:GITHUB_OUTPUT
         Write-Output "Found package: $($packages[0].FullName)"
 
+    - name: Verify MSIX native runtime
+      env:
+        PACKAGE_PATH: ${{ steps.find-msix.outputs.package_path }}
+      run: |
+        .\Source\Tests\Test-MsixNativeRuntime.ps1 `
+          -PackagePath $env:PACKAGE_PATH `
+          -Platform ${{ matrix.platform }}
+
     - name: Sign MSIX package
       env:
         PACKAGE_PATH: ${{ steps.find-msix.outputs.package_path }}

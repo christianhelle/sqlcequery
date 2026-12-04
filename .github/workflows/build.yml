@@ -8,6 +8,7 @@ on:
       - '!.github/workflows/build.yml'
       - '!Source/build.cake'
       - '!Source/Sign-MsixPackages.ps1'
+      - '!Source/Tests/**/*.ps1'
       - '!Source/**/*.csproj'
       - '!Source/**/*.cs'
       - '!Source/PackageProject/**/*'
@@ -53,6 +54,14 @@ jobs:
     - name: Cake Build
       run: ./build.ps1 --verbosity Diagnostic
       working-directory: Source
+
+    - name: Verify MSIX native runtimes
+      run: |
+        foreach ($platform in @("x64", "x86")) {
+          .\Source\Tests\Test-MsixNativeRuntime.ps1 `
+            -PackagePath ".\Source\Artifacts\SQLCEQueryAnalyzer-MSIX-$platform.msix" `
+            -Platform $platform
+        }
 
     - name: Sign MSIX packages
       run: |
